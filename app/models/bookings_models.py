@@ -1,4 +1,4 @@
-from database.database import Base
+from app.database.database import Base
 from sqlalchemy import Column,Integer,String,ForeignKey,DateTime
 from datetime import datetime, timezone
 from sqlalchemy.orm import relationship
@@ -14,7 +14,7 @@ class Bookings(Base):
     status = Column(String(60), default="pending")
 
     user = relationship("Users", back_populates="bookings")
-    service = relationship("Services", back_populates="bookings")
+    services = relationship("Services", back_populates="bookings")
 
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     service_id = Column(Integer, ForeignKey("services.id"), nullable=False)

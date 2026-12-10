@@ -3,5 +3,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DATBASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv("DATABASE_URL")
+ALGORITHM = os.getenv("ALGORITHM")
+SECRET_KEY_TOKEN = os.getenv("SECRET_KEY_TOKEN")
+
+
+
 
