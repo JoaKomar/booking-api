@@ -8,3 +8,5 @@ if not test_url:
     raise RuntimeError("TEST_DATABASE_URL is not set. Tests must not run against the development database.")
 
 os.environ["DATABASE_URL"] = test_url
+
+print("TEST DATABASE:", os.environ["DATABASE_URL"])
