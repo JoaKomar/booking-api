@@ -18,14 +18,14 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -h 127.0.0.1 -U test_user -d ticket_test"
+          --health-cmd "pg_isready -h 127.0.0.1 -U test_user -d test_booking_api"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
 
     env:
-      DATABASE_URL: postgresql+psycopg://test_user:test_password@localhost:5432/ticket_test
-      TEST_DATABASE_URL: postgresql+psycopg://test_user:test_password@localhost:5432/ticket_test
+      DATABASE_URL: postgresql+psycopg://test_user:test_password@localhost:5432/test_booking_api
+      TEST_DATABASE_URL: postgresql+psycopg://test_user:test_password@localhost:5432/test_booking_api
       ALGORITHM: HS256
       SECRET_KEY_TOKEN: password-only-for-tests
 
