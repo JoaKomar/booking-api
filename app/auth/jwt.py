@@ -24,7 +24,7 @@ def create_token(user: Users):
         return token
     
     except:
-        HTTPException(status_code=401,
+        raise HTTPException(status_code=401,
                       detail="Invalid authorization",
                       headers={"WWW-Authenticate" : "Bearer"})
 
@@ -34,6 +34,7 @@ def verify_token(token):
         payload = jwt.decode(token,
                              SECRET_KEY_TOKEN, 
                              algorithms=[ALGORITHM])
+        return payload
     except JWTError:
         raise HTTPException(status_code=401, detail="Invalid authorization")
 
