@@ -1,7 +1,7 @@
 from app.database.database import Base
-from sqlalchemy import Column,Integer,String,DateTime,Time,Numeric, Boolean, ForeignKey
+from sqlalchemy import Column,Integer,func,String,DateTime,Time,Numeric, Boolean, ForeignKey
 from sqlalchemy.orm import relationship
-from datetime import datetime, timezone
+
 
 class Services(Base):
     __tablename__ = "services"
@@ -12,7 +12,7 @@ class Services(Base):
     duration_minutes = Column(Integer,nullable=False)
     price = Column(Numeric, nullable=False)
     is_active = Column(Boolean, default=True)
-    created_at = Column(DateTime,default= lambda: datetime.now(timezone.utc).replace(microsecond=0))
+    created_at = Column(DateTime,nullable=False,server_default=func.now())
 
     business = relationship("Businesses", back_populates="services")
     bookings = relationship("Bookings", back_populates="services")

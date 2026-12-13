@@ -5,10 +5,10 @@ from app.models.users_models import Users
 from app.database.database import get_db, Session
 from app.schemas.users_schemas import UserLogin, UserRegister
 
-app = APIRouter(prefix="/auth")
+router = APIRouter(prefix="/auth")
 
 
-@app.post("/register")
+@router.post("/register")
 def register_user(user: UserRegister,
                   db: Session = Depends(get_db)):
 
@@ -34,7 +34,7 @@ def register_user(user: UserRegister,
 
     return {"detail" : "User created successfully"}
 
-@app.post("/login")
+@router.post("/login")
 def login_user(user: UserLogin,
                db: Session = Depends(get_db)):
 
@@ -43,11 +43,14 @@ def login_user(user: UserLogin,
     if search is None:
         raise HTTPException(status_code=403, detail="Unauthorized")
 
-    verify_password(user.password, search.password_hash)
+    if not verify_password(user.password, search.password_hash):
+        raise HTTPException(status_code=403,detail="Unauthorized")
 
-    token = create_token(user)
+    token = create_token(search)
 
-    return token
+    return {"access_token" : token,
+            "token_type" : "Bearer"}
+
 
 
 

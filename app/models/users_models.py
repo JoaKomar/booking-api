@@ -1,6 +1,5 @@
 from app.database.database import Base
-from sqlalchemy import Column,Integer,String, DateTime, Boolean
-from datetime import datetime, timezone
+from sqlalchemy import Column,Integer,String, DateTime, Boolean, func
 from sqlalchemy.orm import relationship
 
 class Users(Base):
@@ -11,7 +10,7 @@ class Users(Base):
     email = Column(String(255), nullable=False, unique=True)
     password_hash = Column(String(255), nullable=False)
     role = Column(String(30), default="client")
-    created_at = Column(DateTime, default=lambda : datetime.now(timezone.utc).replace(microsecond=0))
+    created_at = Column(DateTime,nullable=False, server_default=func.now())
     deleted = Column(Boolean, default=False)
 
     businesses = relationship("Businesses", back_populates="user")

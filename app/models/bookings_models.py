@@ -1,5 +1,5 @@
 from app.database.database import Base
-from sqlalchemy import Column,Integer,String,ForeignKey,DateTime
+from sqlalchemy import Column,Integer,String,ForeignKey,DateTime, func
 from datetime import datetime, timezone
 from sqlalchemy.orm import relationship
 
@@ -7,7 +7,7 @@ class Bookings(Base):
     __tablename__ = "bookings"
 
     id = Column(Integer, primary_key=True)
-    created_at = Column(DateTime, default=lambda : datetime.now(timezone.utc).replace(microsecond=0))
+    created_at = Column(DateTime,nullable=False,server_default=func.now())
     updated_at = Column(DateTime, nullable=True)
     start_at = Column(DateTime,nullable=False)
     end_at = Column(DateTime, nullable=False)
