@@ -1,6 +1,6 @@
 from app.routers.auth_routers import router as auth_routers
 from app.routers.businesses_routers import router as business_routers
-
+from app.routers.availability_routers import router as availability_routers
 
 from app.database.database import get_db, Session, Base,engine
 from app.models.users_models import Users
@@ -17,6 +17,7 @@ app = FastAPI()
 
 app.include_router(auth_routers)
 app.include_router(business_routers)
+app.include_router(availability_routers)
 
 Base.metadata.create_all(engine)
 

@@ -7,7 +7,7 @@ from app.models.businesses_models import Businesses
 
 from app.database.database import Session, get_db
 
-from app.services.services import search_business, search_user
+from app.services.services import search_business
 
 router = APIRouter(prefix="/businesses")
 
@@ -28,5 +28,4 @@ def add_business(business: Business,
     db.commit()
     db.refresh(new_business)
 
-    return new_business
 
